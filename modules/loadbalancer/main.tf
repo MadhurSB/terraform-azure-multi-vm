@@ -1,26 +1,26 @@
 #public ip
 resource "azurerm_public_ip" "ip_pip" {
-    name = "lb-public-ip"
-    location = var.location
-    resource_group_name = var.rg_name
-    allocation_method = "Static" 
-    sku = "Standard" 
+  name                = "lb-public-ip"
+  location            = var.location
+  resource_group_name = var.rg_name
+  allocation_method   = "Static"
+  sku                 = "Standard"
 }
 
 resource "azurerm_lb" "lb" {
-    name = "my_loadbalancer"
-    location = var.location
-    resource_group_name = var.rg_name
-    sku = "Standard"
+  name                = "my_loadbalancer"
+  location            = var.location
+  resource_group_name = var.rg_name
+  sku                 = "Standard"
 
   frontend_ip_configuration {
-    name = "PublicIPAddress"
+    name                 = "PublicIPAddress"
     public_ip_address_id = azurerm_public_ip.ip_pip.id
   }
 }
 resource "azurerm_lb_backend_address_pool" "backend_pool" {
   loadbalancer_id = azurerm_lb.lb.id
-  name = "backend_pool"  
+  name            = "backend_pool"
 }
 
 resource "azurerm_lb_probe" "http_probe" {
